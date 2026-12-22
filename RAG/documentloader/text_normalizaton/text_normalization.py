@@ -46,8 +46,23 @@ def handling_emojis(self) -> str:
          from textblob import TextBlob
          self.data = str(TextBlob(self.data).correct())
 
+    def remove_duplicate_content(self)->str:
+        data = []
+        contents = self.data.split('.') 
+        for sentence in self.data.split('\n\n'):
+            if sentence not in data:
+                data.append(sentence)
+        self.data =  ' '.join(data)        
+
+
     def remove_punctuation(self) -> str:
         import string
         punc = string.punctuation
         re.sub(f'[{punc}]','',self.data)
 
+    def remove_whitespace(self)->str:
+        self.data = re.sub(r'\s+',' ',self.data)
+    # def tokenize(self)->str:
+
+
+            
